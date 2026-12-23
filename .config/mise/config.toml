@@ -1,0 +1,22 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Tools for rendering and testing the template. Generated projects have their
+# own mise config under template/.
+
+[settings]
+lockfile_platforms = ["macos-arm64", "linux-arm64", "linux-x64", "windows-x64"]
+
+[tools]
+"pypi:copier" = "9.19.2"
+uv = "0.14.0"
+
+[tasks.render]
+description = "Render the template into a temporary folder"
+usage = '''
+arg "<dest>" help="Folder to create"
+arg "[type]" default="cli" help="cli or library"
+'''
+run = '''
+copier copy --trust --defaults --vcs-ref=HEAD \
+  -d project_name=demo-${usage_type} -d project_type=${usage_type} \
+  . "${usage_dest}"
+'''

@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://www.schemastore.org/github-workflow.json
+---
+# Renders the template for each project type, then runs the generated
+# project's own lint, tests and package build.
+name: test
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        type: [cli, library]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # copier reads the template's tags
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      # Outside the checkout, so mise doesn't merge this repo's config into
+      # the generated project's.
+      - run: mise run render "$RUNNER_TEMP/demo" "$TYPE"
+        env:
+          TYPE: ${{ matrix.type }}
+      - working-directory: ${{ runner.temp }}/demo
+        run: |
+          mise trust --quiet
+          mise install
+          mise run setup
+          git add --all
+          mise run lint
+          mise run test
+          uv build

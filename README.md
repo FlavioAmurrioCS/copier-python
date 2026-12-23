@@ -1,0 +1,81 @@
+# copier-python
+
+A [Copier](https://copier.readthedocs.io/) template for Python packages, taken
+from [yurt](https://github.com/FlavioAmurrioCS/yurt). A generated project gets:
+
+- **Tools pinned with mise:** uv, every supported Python, changie, vale, ryl,
+  rumdl, tombi, zizmor and arbitre, with a lockfile for Linux, macOS and
+  Windows.
+- **Strict checks in pre-commit:** ruff enables every rule, and ty and
+  pyrefly run in strict mode. vale checks docs and commit messages. A change to
+  `src/` fails the changelog check until it has a changie entry.
+- **CI in one required check:** lint, tests on every supported Python plus
+  macOS and Windows, and a build and install check of the package. A `report`
+  job posts one PR comment and fails when any job fails.
+- **Releases from changelog entries:** changie entries open a release PR.
+  Merging it tags the release and publishes to PyPI with trusted publishing.
+  The distributions get sigstore signatures.
+- **Renovate** from the shared
+  [renovate-config](https://github.com/FlavioAmurrioCS/renovate-config) preset.
+
+## Create a project
+
+```sh
+copier copy --trust gh:FlavioAmurrioCS/copier-python my-project
+cd my-project
+mise install
+mise run setup
+mise run lint
+mise run test
+```
+
+`--trust` lets the template run its tasks on the first copy: `git init`,
+`mise lock` and `uv lock`.
+
+| Question | Default | Notes |
+| --- | --- | --- |
+| `project_name` | | PyPI name, such as `my-tool` |
+| `module_name` | `project_name` with `_` for `-` | Import name |
+| `description` | `A Python package.` | |
+| `project_type` | `cli` | `cli` adds a console script and a subcommand skeleton. `library` doesn't. |
+| `min_python` | `3.11` | CI tests every version from it to 3.15 |
+| `author_name`, `author_email`, `github_owner` | Flavio's | |
+
+## After creating a project
+
+Copier can't change GitHub or PyPI settings. Set these once per repository:
+
+1. **Repository settings:** allow squash merging only. Turn on the "Allow
+   auto-merge" and "Automatically delete head branches" settings.
+2. **Branch protection on `main`:** require the `report` status check from
+   GitHub Actions, 1 approving review and linear history. Block force pushes.
+3. **Apps:** install Renovate and
+   [renovate-approve](https://github.com/apps/renovate-approve) on the
+   repository, so non-major updates merge once `report` passes.
+4. **PyPI:** add a trusted publisher for `release.yaml` with the environment
+   `pypi`, and create that environment in the repository.
+
+## Update a project
+
+```sh
+copier update --trust
+```
+
+Copier merges the template changes since the project's recorded version and
+keeps local edits. Run `mise lock` and `uv lock` afterward, since an update
+doesn't touch the lock files. It leaves `README.md`, `CHANGELOG.md`, `src/`, `tests/`
+and the vale vocabulary alone after the first copy.
+
+## Develop the template
+
+Files under `template/` ending in `.jinja` are rendered, and the rest are
+copied as they are. The workflows wrap GitHub's `${{ }}` expressions in
+`{% raw %}` blocks.
+
+```sh
+mise run render /tmp/demo          # a command-line project
+mise run render /tmp/demo library  # a library
+```
+
+CI renders both types and runs each project's lint, tests and build. Tag a
+release, such as `v0.1.0`, for `copier update` to pick it up.
