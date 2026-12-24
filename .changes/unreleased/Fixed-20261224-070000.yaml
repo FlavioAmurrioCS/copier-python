@@ -1,8 +1,0 @@
----
-kind: Fixed
-body: >-
-  prepare-release no longer starts a separate `main.yaml` run on the release
-  branch, because checks from a `workflow_dispatch` run don't count for a PR.
-  GitHub holds the release PR's own checks, so select **Approve workflows to
-  run** on the PR.
-time: 2026-12-24T07:00:00.000000-05:00

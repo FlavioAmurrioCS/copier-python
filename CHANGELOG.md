@@ -1,5 +1,11 @@
 # copier-python Change Log
 
+## v0.2.1 - 2026-12-24
+
+### Fixed
+
+- prepare-release no longer starts a separate `main.yaml` run on the release branch, because checks from a `workflow_dispatch` run don't count for a PR. GitHub holds the release PR's own checks, so select **Approve workflows to run** on the PR.
+
 ## v0.2.0 - 2026-12-24
 
 ### Added
