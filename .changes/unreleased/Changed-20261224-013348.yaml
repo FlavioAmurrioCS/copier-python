@@ -1,9 +1,0 @@
----
-kind: Changed
-body: >-
-  The template doesn't run Copier tasks, so neither `copier copy` nor `copier update`
-  needs `--trust`. After a copy, run the commands that Copier prints: `git init`,
-  `mise trust`, `mise install`, `mise lock` and `uv lock`. A project on v0.1.x
-  needs one `copier update --trust` to reach this version, because Copier also
-  renders the old version, which had tasks.
-time: 2026-12-24T01:33:48.007508-05:00

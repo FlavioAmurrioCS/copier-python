@@ -1,6 +1,0 @@
----
-kind: Added
-body: >-
-  Renovate's `copier` manager opens a PR in each project when a newer template
-  version is out.
-time: 2026-12-24T01:33:48.012869-05:00
