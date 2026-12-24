@@ -16,8 +16,15 @@ usage = '''
 arg "<dest>" help="Folder to create"
 arg "[type]" default="cli" help="cli or library"
 '''
+# Then the first-copy steps from _message_after_copy.
 run = '''
-copier copy --trust --defaults --vcs-ref=HEAD \
+copier copy --defaults --vcs-ref=HEAD \
   -d project_name=demo-${usage_type} -d project_type=${usage_type} \
   . "${usage_dest}"
+cd "${usage_dest}"
+git init --quiet --initial-branch=main
+mise trust --quiet
+mise install
+mise lock
+uv lock --quiet
 '''
