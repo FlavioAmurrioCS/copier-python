@@ -63,8 +63,10 @@ hand.
 - **Releases happen automatically.** When entries reach `main`,
   `prepare-release.yaml` opens or updates a `chore(release): vX.Y.Z` PR. It
   updates the changelog and sets the version in `pyproject.toml` and
-  `uv.lock`. Merging it makes `release.yaml` tag the merge commit, create the
-  GitHub Release, and publish the package to PyPI.
+  `uv.lock`. GitHub holds the checks on a PR that a workflow opens, so select
+  **Approve workflows to run** on the release PR. Merging it makes
+  `release.yaml` tag the merge commit, create the GitHub Release, and publish
+  the package to PyPI.
 - **To pick the version,** run the workflow by hand:
   `gh workflow run prepare-release.yaml -f version=minor`.
 - **Locally,** `mise run release [version]` does the same roll-up.
