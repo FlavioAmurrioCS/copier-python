@@ -77,5 +77,23 @@ mise run render /tmp/demo          # a command-line project
 mise run render /tmp/demo library  # a library
 ```
 
-CI renders both types and runs each project's lint, tests and build. Tag a
-release, such as `v0.1.0`, for `copier update` to pick it up.
+CI renders both types and runs each project's lint, tests and build.
+
+## Releases
+
+`copier update` and Renovate read the template's tags, and `CHANGELOG.md`
+tells projects what changed. Add a changie entry with `changie new` for each
+change under `template/` or to `copier.yml`. Changes to this repo's own
+tooling don't need one.
+
+The entry kinds set the next version, from a project's point of view:
+
+- **Removed** is a major bump. Use it for any change that needs manual work in
+  projects, such as a renamed question or a moved file.
+- **Added, Changed and Deprecated** are minor.
+- **Fixed and Security** are patch.
+
+When entries reach `main`, `prepare-release.yaml` opens or updates a
+`chore(release): vX.Y.Z` PR that updates the changelog. Merging it makes
+`release.yaml` tag the merge commit and create the GitHub Release. To pick the
+version, run `gh workflow run prepare-release.yaml -f version=minor`.
