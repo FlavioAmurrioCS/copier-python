@@ -1,0 +1,13 @@
+from __future__ import annotations
+
+from importlib.metadata import version
+
+import {{ module_name }}
+
+
+def test_import() -> None:
+    assert {{ module_name }}.__name__ == "{{ module_name }}"
+
+
+def test_version() -> None:
+    assert version("{{ project_name }}")

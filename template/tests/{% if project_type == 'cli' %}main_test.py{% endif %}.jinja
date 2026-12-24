@@ -1,0 +1,51 @@
+from __future__ import annotations
+
+import subprocess
+import sys
+from importlib.metadata import version
+
+import pytest
+
+from {{ module_name }}.__main__ import main
+
+
+def test_hello_default(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["hello"]) == 0
+    assert capsys.readouterr().out == "Hello, world!\n"
+
+
+@pytest.mark.parametrize("name", ["Ana", "Lóránt", "李华", "अनन्या"])
+def test_hello_name(name: str, capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["hello", name]) == 0
+    assert capsys.readouterr().out == f"Hello, {name}!\n"
+
+
+def test_no_command_prints_help_and_fails(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main([], prog="{{ project_name }}") == 1
+    out = capsys.readouterr().out
+    assert out.startswith("usage: {{ project_name }}")
+    assert "hello" in out
+
+
+def test_version(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        main(["--version"], prog="{{ project_name }}")
+    assert exc_info.value.code == 0
+    assert capsys.readouterr().out == f"{{ project_name }} {version('{{ project_name }}')}\n"
+
+
+def test_unknown_command_fails(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        main(["goodbye"])
+    assert exc_info.value.code == 2
+    assert "invalid choice" in capsys.readouterr().err
+
+
+def test_python_m() -> None:
+    result = subprocess.run(
+        [sys.executable, "-m", "{{ module_name }}", "hello", "Ana"],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    assert result.stdout == "Hello, Ana!\n"

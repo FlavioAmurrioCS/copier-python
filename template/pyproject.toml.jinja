@@ -1,0 +1,161 @@
+#:schema https://www.schemastore.org/pyproject.json
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[project]
+name = "{{ project_name }}"
+version = "0.0.0"
+description = "{{ description }}"
+readme = "README.md"
+requires-python = ">={{ min_python }}"
+license = "MIT"
+keywords = []
+authors = [{ name = "{{ author_name }}", email = "{{ author_email }}" }]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python",
+{%- for v in python_versions %}
+  "Programming Language :: Python :: {{ v }}",
+{%- endfor %}
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Programming Language :: Python :: Implementation :: PyPy",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[dependency-groups]
+dev = [
+  { include-group = "test" },
+  { include-group = "types" },
+  { include-group = "lint" },
+]
+test = [
+  "pytest",
+  "pytest-cov",
+]
+types = [
+  "ty>=1.5.0",
+  "pyrefly>=1.5.3",
+  { include-group = "test" },
+]
+lint = [
+  "pre-commit>=4.5.0",
+  "ruff>=0.17.8",
+]
+
+[project.urls]
+Documentation = "{{ repo_url }}#readme"
+Changelog = "{{ repo_url }}/blob/main/CHANGELOG.md"
+Issues = "{{ repo_url }}/issues"
+Source = "{{ repo_url }}"
+{%- if project_type == 'cli' %}
+
+[project.scripts]
+{{ project_name }} = "{{ module_name }}.__main__:main"
+{%- endif %}
+
+################################################################################
+# region: pytest
+################################################################################
+[tool.pytest]
+minversion = "9.0"
+testpaths = ["tests"]
+# strict: strict_config, strict_markers, strict_parametrization_ids, strict_xfail
+strict = true
+addopts = ["-ra", "--cov"]
+################################################################################
+# endregion: pytest
+################################################################################
+
+################################################################################
+# region: coverage
+################################################################################
+[tool.coverage.run]
+source_pkgs = ["{{ module_name }}", "tests"]
+branch = true
+parallel = true
+{%- if project_type == 'cli' %}
+# Measure the console scripts the tests run in a subprocess.
+patch = ["subprocess"]
+{%- endif %}
+omit = []
+
+[tool.coverage.paths]
+{{ module_name }} = ["src/{{ module_name }}", "*/src/{{ module_name }}"]
+tests = ["tests", "*/tests"]
+
+[tool.coverage.report]
+show_missing = true
+exclude_lines = [
+  "no cov",
+  "if __name__ == .__main__.:",
+  "if TYPE_CHECKING:",
+]
+################################################################################
+# endregion: coverage
+################################################################################
+
+################################################################################
+# region: ruff
+################################################################################
+[tool.ruff.lint.isort]
+force-single-line = true
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+  "ALL",
+]
+ignore = [
+  "COM812",  # missing-trailing-comma
+  "CPY001",  # missing-copyright
+  "D",  # pydocstyle
+  "ERA001",  # commented-out-code
+  "EXE003",  # shebang-missing-python
+  "ISC001",  # single-line-implicit-string-concatenation
+  "PTH",  # flake8-use-pathlib
+  "T20",  # flake8-print
+  "PLC0415",  # import-outside-top-level
+]
+
+[tool.ruff.format]
+docstring-code-format = true
+docstring-code-line-length = 100
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = [
+  "PLR2004",  # magic-value-comparison
+  "S101",  # assert
+]
+################################################################################
+# endregion: ruff
+################################################################################
+
+################################################################################
+# region: type-checkers
+################################################################################
+[tool.pyrefly]
+# https://pyrefly.org/en/docs/configuration/
+preset = "strict"
+
+{%- if min_python == '3.11' %}
+
+[tool.pyrefly.errors]
+# typing.override needs Python 3.12.
+missing-override-decorator = false
+{%- endif %}
+
+[tool.ty.rules]
+# https://docs.astral.sh/ty/reference/configuration/
+all = "error"
+{%- if min_python == '3.11' %}
+# typing.override needs Python 3.12.
+missing-override-decorator = "ignore"
+{%- endif %}
+################################################################################
+# endregion: type-checkers
+################################################################################

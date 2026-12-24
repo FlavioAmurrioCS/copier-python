@@ -1,0 +1,74 @@
+# {{ project_name }}
+
+[![PyPI - Version](https://img.shields.io/pypi/v/{{ project_name }}.svg)](https://pypi.org/project/{{ project_name }})
+[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/{{ project_name }}.svg)](https://pypi.org/project/{{ project_name }})
+
+{{ description }}
+
+## Installation
+
+{% if project_type == 'cli' -%}
+```sh
+uv tool install {{ project_name }}
+# or
+pipx install {{ project_name }}
+```
+
+## Usage
+
+```console
+$ {{ project_name }} hello
+Hello, world!
+$ {{ project_name }} hello Ana
+Hello, Ana!
+$ {{ project_name }} --help
+```
+
+`python -m {{ module_name }}` works the same way.
+{%- else -%}
+```sh
+uv add {{ project_name }}
+# or
+pip install {{ project_name }}
+```
+
+## Usage
+
+```python
+import {{ module_name }}
+```
+{%- endif %}
+
+## Development
+
+`.config/mise/config.toml` pins the tools.
+
+```sh
+mise install
+mise run setup  # sync vale styles, install the git hooks
+mise run lint   # every pre-commit hook on every file
+mise run test
+```
+
+## Changelog and releases
+
+[changie](https://changie.dev) generates `CHANGELOG.md`. Don't edit it by
+hand.
+
+- **Add an entry** for every user-facing change with `changie new`. It writes
+  a file to `.changes/unreleased/`. The `changelog-check` hook requires one
+  when a branch changes `src/`. Changes to docs, tests or CI don't need one.
+- **The entry kinds set the next version.** Removed is a major bump. Added,
+  Changed and Deprecated are minor. Fixed and Security are patch.
+- **Releases happen automatically.** When entries reach `main`,
+  `prepare-release.yaml` opens or updates a `chore(release): vX.Y.Z` PR. It
+  updates the changelog and sets the version in `pyproject.toml` and
+  `uv.lock`. Merging it makes `release.yaml` tag the merge commit, create the
+  GitHub Release, and publish the package to PyPI.
+- **To pick the version,** run the workflow by hand:
+  `gh workflow run prepare-release.yaml -f version=minor`.
+- **Locally,** `mise run release [version]` does the same roll-up.
+
+## License
+
+`{{ project_name }}` is distributed under the terms of the [MIT](LICENSE) license.
