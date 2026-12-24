@@ -21,16 +21,20 @@ from [yurt](https://github.com/FlavioAmurrioCS/yurt). A generated project gets:
 ## Create a project
 
 ```sh
-copier copy --trust gh:FlavioAmurrioCS/copier-python my-project
+copier copy gh:FlavioAmurrioCS/copier-python my-project
 cd my-project
+git init --initial-branch=main
+mise trust
 mise install
+mise lock
+uv lock
 mise run setup
 mise run lint
 mise run test
 ```
 
-`--trust` lets the template run its tasks on the first copy: `git init`,
-`mise lock` and `uv lock`.
+The template doesn't run tasks, so Copier doesn't need `--trust`. The lock files
+come from `mise lock` and `uv lock` instead.
 
 | Question | Default | Notes |
 | --- | --- | --- |
@@ -57,8 +61,11 @@ Copier can't change GitHub or PyPI settings. Set these once per repository:
 
 ## Update a project
 
+Renovate's `copier` manager opens a PR when a newer template version is out.
+To update by hand:
+
 ```sh
-copier update --trust
+copier update
 ```
 
 Copier merges the template changes since the project's recorded version and

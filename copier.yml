@@ -8,7 +8,7 @@ _answers_file: .copier-answers.yml
 # entry: created on the first copy only, so updates never bring it back.
 _exclude:
   - copier.yml
-  - "~*"
+  - ~*
   - "*.py[co]"
   - __pycache__
   - .git
@@ -90,24 +90,19 @@ repo_url:
   default: https://github.com/{{ github_owner }}/{{ project_name }}
   when: false
 
-# Lock files are generated, not templated. The tasks run on the first copy
-# only: an update renders the old and new template versions, and their fresh
-# lock files would conflict with the project's.
-_tasks:
-  - command: git init --quiet --initial-branch=main
-    when: "{{ _copier_operation == 'copy' }}"
-  - command: mise trust --quiet
-    when: "{{ _copier_operation == 'copy' }}"
-  - command: mise lock
-    when: "{{ _copier_operation == 'copy' }}"
-  - command: uv lock --quiet
-    when: "{{ _copier_operation == 'copy' }}"
+# No _tasks: Copier treats any task as unsafe and then refuses to run without
+# --trust, which the Mend-hosted Renovate app never passes. The first-copy
+# steps, including the lock files, are commands in the message below.
 
 _message_after_copy: |
   Created {{ project_name }}. Next steps:
 
     cd {{ _copier_conf.dst_path }}
+    git init --initial-branch=main
+    mise trust
     mise install
+    mise lock
+    uv lock
     mise run setup
     mise run lint
     mise run test
