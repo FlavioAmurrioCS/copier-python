@@ -1,5 +1,11 @@
 # copier-python Change Log
 
+## v0.2.2 - 2026-12-24
+
+### Fixed
+
+- The comment on `workflow_dispatch` in `main.yaml` no longer says that prepare-release starts the workflow.
+
 ## v0.2.1 - 2026-12-24
 
 ### Fixed
