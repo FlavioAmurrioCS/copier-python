@@ -1,5 +1,15 @@
 # copier-python Change Log
 
+## v0.2.0 - 2026-12-24
+
+### Added
+
+- Renovate's `copier` manager opens a PR in each project when a newer template version is out.
+
+### Changed
+
+- The template doesn't run Copier tasks, so neither `copier copy` nor `copier update` needs `--trust`. After a copy, run the commands that Copier prints: `git init`, `mise trust`, `mise install`, `mise lock` and `uv lock`. A project on v0.1.x needs one `copier update --trust` to reach this version, because Copier also renders the old version, which had tasks.
+
 ## v0.1.1 - 2026-12-24
 
 ### Fixed
