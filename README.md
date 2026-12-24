@@ -73,6 +73,38 @@ keeps local edits. Run `mise lock` and `uv lock` afterward, since an update
 doesn't touch the lock files. It leaves `README.md`, `CHANGELOG.md`, `src/`, `tests/`
 and the vale vocabulary alone after the first copy.
 
+## Move an existing project onto the template
+
+For a project that copied this setup by hand, render the template over it on a
+new branch. Pass every answer, and set `copyright_year` to the year in its
+`LICENSE`:
+
+```sh
+git switch -c copier-template
+copier copy --defaults --overwrite \
+  -d project_name=my-tool -d "description=A Python package." \
+  -d project_type=cli -d min_python=3.11 \
+  -d "author_name=Your Name" -d author_email=you@example.com \
+  -d github_owner=FlavioAmurrioCS -d copyright_year=2026 \
+  gh:FlavioAmurrioCS/copier-python .
+```
+
+Then:
+
+1. Put back the project's version in `pyproject.toml`. The template sets
+   `0.0.0`.
+2. Delete `.changes/unreleased/Added-initial.yaml` if the project has
+   releases. Updates don't add it back.
+3. Review `git diff` and restore the project's own changes. Copier keeps an
+   existing `README.md`, `CHANGELOG.md`, `src/`, `tests/` and vale
+   vocabulary.
+4. Run `mise lock`, `uv lock`, `mise run lint` and `mise run test`.
+5. Commit, then run `copier update`. It shouldn't change any files. If it
+   does, an answer doesn't match the project.
+
+After the merge, Renovate's `copier` manager opens a PR for each template
+release.
+
 ## Develop the template
 
 Files under `template/` ending in `.jinja` are rendered, and the rest are
