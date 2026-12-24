@@ -1,6 +1,0 @@
----
-kind: Fixed
-body: >-
-  The comment on `workflow_dispatch` in `main.yaml` no longer says that
-  prepare-release starts the workflow.
-time: 2026-12-24T07:15:00.000000-05:00
