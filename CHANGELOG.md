@@ -1,5 +1,11 @@
 # copier-python Change Log
 
+## v0.4.1 - 2026-12-25
+
+### Fixed
+
+- The `mise-lock` workflow installs the project's Python before `mise lock`, so uv can lock `pypi:` tools despite `UV_PYTHON_PREFERENCE=only-system`. It fails instead of pushing when mise can't lock a tool's dependencies.
+
 ## v0.4.0 - 2026-12-25
 
 ### Added
