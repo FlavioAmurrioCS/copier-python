@@ -1,5 +1,11 @@
 # copier-python Change Log
 
+## v0.5.0 - 2026-12-25
+
+### Added
+
+- After a release, `release.yaml` comments on each issue that the release closes, with links to the release and to the PR that closed it. It uses `release-comments` from FlavioAmurrioCS/actions v1.5.0, and counts only PRs that add a changie entry.
+
 ## v0.4.1 - 2026-12-25
 
 ### Fixed

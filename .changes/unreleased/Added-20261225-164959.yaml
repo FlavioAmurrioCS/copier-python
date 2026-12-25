@@ -1,8 +1,0 @@
----
-kind: Added
-body: >-
-  After a release, `release.yaml` comments on each issue that the release
-  closes, with links to the release and to the PR that closed it. It uses
-  `release-comments` from FlavioAmurrioCS/actions v1.5.0, and counts only PRs
-  that add a changie entry.
-time: 2026-12-25T16:49:59.994823-05:00
