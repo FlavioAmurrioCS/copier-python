@@ -1,0 +1,7 @@
+---
+kind: Fixed
+body: >-
+  The `mise-lock` workflow installs the project's Python before `mise lock`, so
+  uv can lock `pypi:` tools despite `UV_PYTHON_PREFERENCE=only-system`. It fails
+  instead of pushing when mise can't lock a tool's dependencies.
+time: 2026-12-25T16:00:00.000000-05:00

@@ -49,8 +49,16 @@ jobs:
           cache: false
       - id: lock
         name: Run mise lock
+        shell: bash
         run: |
-          mise lock
+          set -o pipefail
+          mise lock 2>&1 | tee "$RUNNER_TEMP/mise-lock.log"
+          # mise only warns when it can't lock a pypi: tool's dependencies, and CI then
+          # fails on the incomplete entry. Stop here instead of pushing it.
+          if grep -q "dependency graph unavailable" "$RUNNER_TEMP/mise-lock.log"; then
+            echo "::error::mise lock couldn't lock a pypi: tool's dependencies. See the warning above."
+            exit 1
+          fi
           if [ -z "$(git status --porcelain .config/mise)" ]; then
             echo "mise.lock is up to date."
             echo "changed=false" >> "$GITHUB_OUTPUT"
