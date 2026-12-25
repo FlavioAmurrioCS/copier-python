@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://www.schemastore.org/pre-commit-config.json
+---
+default_install_hook_types: [pre-commit, commit-msg]
+# template/ holds Jinja sources; test.yaml lints them in each rendered project.
+# Generated files: changie writes the changelog, and `mise lock` writes the
+# lock files. The YAML fragments in .changes/unreleased stay included for
+# changie-check.
+exclude: ^(template/|CHANGELOG\.md|\.changes/.*\.md|\.config/mise/(mise\.lock|locks/.*))
+repos:
+  - repo: https://github.com/FlavioAmurrioCS/system-hooks
+    rev: v2026.12.24 # Run `pre-commit autoupdate` to get the latest
+    hooks:
+      - id: ryl-check
+      - id: ryl-check-markdown
+      - id: ryl-format
+      - id: ryl-format-markdown
+      - id: rumdl-check
+      - id: rumdl-fmt
+      - id: tombi-format
+      - id: tombi-lint
+      - id: vale
+      - id: vale-commit-msg
+      - id: zizmor
+      - id: arbitre
+      - id: changie-check
+      # Changes that projects get need a changelog entry. This repo's own
+      # tooling and docs don't.
+      - id: changelog-check
+        args: [template/, copier.yml]
+      - id: mise-lock

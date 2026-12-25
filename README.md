@@ -107,6 +107,15 @@ release.
 
 ## Develop the template
 
+Set up the tools and the pre-commit hooks once, then lint this repo's own
+files. The lint skips `template/`, which CI checks in each rendered project.
+
+```sh
+mise install
+mise run setup
+mise run lint
+```
+
 Files under `template/` ending in `.jinja` are rendered, and the rest are
 copied as they are. The workflows wrap GitHub's `${{ }}` expressions in
 `{% raw %}` blocks.

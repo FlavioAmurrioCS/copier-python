@@ -6,9 +6,34 @@
 lockfile_platforms = ["macos-arm64", "linux-arm64", "linux-x64", "windows-x64"]
 
 [tools]
+"github:jdx/arbitre" = "3.1.0"
+"github:owenlamont/ryl" = "0.30.1"
 changie = "1.27.0"
 "pypi:copier" = "9.19.2"
+"pypi:pre-commit" = "4.7.0"
+"pypi:system-hooks" = "2026.12.24"
+rumdl = "v0.4.3"
+shellcheck = "0.12.0"
+tombi = "1.12.2"
 uv = "0.14.0"
+vale = "3.33.1"
+zizmor = "1.33.1"
+
+[tasks.setup]
+description = "Sync vale styles and install the pre-commit hooks"
+depends = ["setup:*"]
+
+[tasks."setup:vale"]
+description = "Download the vale styles if they are missing or outdated"
+run = "vale sync --if-needed --plain-progress"
+
+[tasks."setup:pre-commit"]
+description = "Install the pre-commit git hook and its environments"
+run = "pre-commit install --install-hooks"
+
+[tasks.lint]
+description = "Run all pre-commit hooks on every file"
+run = "pre-commit run --all-files"
 
 [tasks.render]
 description = "Render the template into a temporary folder"
