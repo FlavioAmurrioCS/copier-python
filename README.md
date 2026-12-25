@@ -1,7 +1,9 @@
 # copier-python
 
 A [Copier](https://copier.readthedocs.io/) template for Python packages, taken
-from [yurt](https://github.com/FlavioAmurrioCS/yurt). A generated project gets:
+from [yurt](https://github.com/FlavioAmurrioCS/yurt). A Python project gets
+everything below. The `base` type gives other repositories the same tools, lint
+and Renovate setup.
 
 - **Tools pinned with mise:** uv, every supported Python, changie, vale, ryl,
   rumdl, tombi, zizmor and arbitre, with a lockfile for Linux, macOS and
@@ -42,9 +44,21 @@ come from `mise lock` and `uv lock` instead.
 | `project_name` | | PyPI name, such as `my-tool` |
 | `module_name` | `project_name` with `_` for `-` | Import name |
 | `description` | `A Python package.` | |
-| `project_type` | `cli` | `cli` adds a console script and a subcommand skeleton. `library` doesn't. |
+| `project_type` | `cli` | `cli` adds a console script and a subcommand skeleton. `library` doesn't. `base` isn't a Python package, see below. |
 | `min_python` | `3.11` | CI tests every version from it to 3.15 |
+| `releases` | `true` | `base` only: changie releases, a changelog and GitHub Releases |
 | `author_name`, `author_email`, `github_owner` | Flavio's | |
+
+## Repositories that aren't Python packages
+
+`project_type=base` leaves out the package, its tests and PyPI. Skip `uv lock`
+and `mise run test` in the steps above.
+
+Updates keep these files the same in every base repository: the vale, ryl,
+tombi and worktree configs in `.config/`, and `mise-lock.yaml`. The rest is a
+starting point that the repository then owns, such as `main.yaml`,
+`.pre-commit-config.yaml` and `.config/mise/config.toml`. `copier update`
+leaves those alone, and Renovate updates the versions in them.
 
 ## After creating a project
 
@@ -109,7 +123,8 @@ release.
 ## Develop the template
 
 Set up the tools and the pre-commit hooks once, then lint this repo's own
-files. The lint skips `template/`, which CI checks in each rendered project.
+files. The lint skips `template/` and `base/`, which CI checks in each rendered
+project.
 
 ```sh
 mise install
@@ -124,15 +139,21 @@ copied as they are. The workflows wrap GitHub's `${{ }}` expressions in
 ```sh
 mise run render /tmp/demo          # a command-line project
 mise run render /tmp/demo library  # a library
+mise run render /tmp/demo base     # not a Python package
 ```
 
-CI renders both types and runs each project's lint, tests and build.
+CI renders every type and runs each project's lint, and the tests and build of
+the Python ones.
+
+`base/` is a separate template folder. Where a file is the same as in
+`template/`, it's a symbolic link, so change it in one place. Renovate skips the
+linked workflow through `ignorePaths`.
 
 ## Releases
 
-`copier update` and Renovate read the template's tags, and `CHANGELOG.md`
-tells projects what changed. Add a changie entry with `changie new` for each
-change under `template/` or to `copier.yml`. Changes to this repo's own
+`copier update` and Renovate read the template's tags, and `CHANGELOG.md` tells
+projects what changed. Add a changie entry with `changie new` for each change
+under `template/` or `base/`, or to `copier.yml`. Changes to this repo's own
 tooling don't need one.
 
 The entry kinds set the next version, from a project's point of view:
