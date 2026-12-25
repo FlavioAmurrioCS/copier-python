@@ -1,5 +1,11 @@
 # copier-python Change Log
 
+## v0.5.1 - 2026-12-25
+
+### Fixed
+
+- The system-hooks pre-commit rev matches the version that mise installs, v2026.12.25.
+
 ## v0.5.0 - 2026-12-25
 
 ### Added
