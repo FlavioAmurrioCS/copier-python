@@ -14,7 +14,8 @@ from [yurt](https://github.com/FlavioAmurrioCS/yurt). A generated project gets:
   job posts one PR comment and fails when any job fails.
 - **Releases from changelog entries:** changie entries open a release PR.
   Merging it tags the release and publishes to PyPI with trusted publishing.
-  The distributions get sigstore signatures.
+  The distributions get sigstore signatures. Each issue the release closes
+  gets a comment that links to the release.
 - **Renovate** from the shared
   [renovate-config](https://github.com/FlavioAmurrioCS/renovate-config) preset.
 

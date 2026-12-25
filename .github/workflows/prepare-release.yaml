@@ -40,11 +40,11 @@ jobs:
           install_args: changie
           cache: false
       - id: changie
-        uses: FlavioAmurrioCS/actions/changie@06e34d55794f22eb18e6c9c5670b9e8a2db3e7de # v1.4.1
+        uses: FlavioAmurrioCS/actions/changie@172a404903b1873ce1f224d020b2ab22b4f82692 # v1.5.0
         with:
           version: ${{ inputs.version || 'auto' }}
       - if: ${{ steps.changie.outputs.changed == 'true' }}
-        uses: FlavioAmurrioCS/actions/sticky-pr@06e34d55794f22eb18e6c9c5670b9e8a2db3e7de # v1.4.1
+        uses: FlavioAmurrioCS/actions/sticky-pr@172a404903b1873ce1f224d020b2ab22b4f82692 # v1.5.0
         with:
           branch: chore/release
           title: "chore(release): ${{ steps.changie.outputs.version }}"
