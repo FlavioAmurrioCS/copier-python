@@ -1,5 +1,11 @@
 # copier-python Change Log
 
+## v0.6.0 - 2026-12-25
+
+### Added
+
+- A `base` project type for repositories that aren't Python packages. It has the same tools, lint, Renovate and `mise-lock` setup, and optional changie releases. Python projects don't change.
+
 ## v0.5.1 - 2026-12-25
 
 ### Fixed
