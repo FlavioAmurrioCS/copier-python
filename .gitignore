@@ -1,3 +1,8 @@
 __pycache__/
 .DS_Store
 .venv/
+# vale: synced styles are ignored; the project vocabulary is tracked
+styles/*
+!styles/config/
+styles/config/*
+!styles/config/vocabularies/

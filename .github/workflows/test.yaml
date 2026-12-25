@@ -18,6 +18,24 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # changelog-check compares with origin/main
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - run: vale sync
+      - uses: FlavioAmurrioCS/actions/pre-commit@06e34d55794f22eb18e6c9c5670b9e8a2db3e7de # v1.4.1
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pr-report-lint
+          path: ${{ runner.temp }}/pr-report
+          if-no-files-found: ignore
+          retention-days: 1
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -45,3 +63,25 @@ jobs:
           mise run lint
           mise run test
           uv build
+  report:
+    # Waits for every other job, so their results go into one comment, and
+    # still reports when they fail.
+    needs: [lint, render]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write # sticky-comment edits one PR comment in place
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: pr-report-*
+          path: ${{ runner.temp }}/pr-report
+      - if: ${{ !cancelled() }}
+        uses: FlavioAmurrioCS/actions/sticky-comment@06e34d55794f22eb18e6c9c5670b9e8a2db3e7de # v1.4.1
+      - name: Every job passed
+        if: ${{ !cancelled() }}
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: jq -e 'all(.[]; .result == "success")' <<< "$NEEDS"
