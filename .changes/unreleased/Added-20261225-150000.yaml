@@ -1,0 +1,8 @@
+---
+kind: Added
+body: >-
+  A `mise-lock` workflow reruns `mise lock` on Renovate PRs that change the mise
+  config and pushes the updated lock files. Renovate's hosted app can't lock
+  `pypi:` tools, since its environment lacks uv. Approve the pushed commit's
+  checks with **Approve workflows to run**.
+time: 2026-12-25T15:00:00.000000-05:00

@@ -4,5 +4,6 @@
   "enabledManagers": ["github-actions", "mise", "pre-commit"],
   "github-actions": {
     "managerFilePatterns": ["/(^|/)\\.github/workflows/.+\\.ya?ml\\.jinja$/"]
-  }
+  },
+  "gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"]
 }

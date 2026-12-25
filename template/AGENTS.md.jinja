@@ -26,7 +26,8 @@ template. `.copier-answers.yml` records the template version and the answers.
   vocabulary under `styles/config/vocabularies/Project/` is tracked.
 - `.github/workflows/`: `main.yaml` runs lint, tests and a package check,
   `prepare-release.yaml` opens the release PR, and `release.yaml` tags,
-  publishes to PyPI and signs.
+  publishes to PyPI and signs. `mise-lock.yaml` reruns `mise lock` on Renovate
+  PRs that change the mise config and pushes the result.
 
 ## Commands
 
