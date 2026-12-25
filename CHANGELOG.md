@@ -1,5 +1,11 @@
 # copier-python Change Log
 
+## v0.3.0 - 2026-12-24
+
+### Changed
+
+- The "Template updates" section of `AGENTS.md` lists the steps for a manual `copier update`, including the conflict markers to look for and the lock files to refresh afterward.
+
 ## v0.2.2 - 2026-12-24
 
 ### Fixed
