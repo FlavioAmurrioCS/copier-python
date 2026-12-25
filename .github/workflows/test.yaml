@@ -31,7 +31,7 @@ jobs:
       # release-age wait.
       - name: The system-hooks rev matches its mise version
         run: |
-          for dir in . template; do
+          for dir in . template base; do
             rev=$(grep -A1 'FlavioAmurrioCS/system-hooks$' "$dir/.pre-commit-config.yaml" |
               sed -nE 's/^ *rev: v([0-9.]+).*/\1/p')
             tool=$(sed -nE 's/^"pypi:system-hooks" = "([0-9.]+)"$/\1/p' "$dir/.config/mise/config.toml")
@@ -56,7 +56,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        type: [cli, library]
+        type: [cli, library, base]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -69,14 +69,18 @@ jobs:
         env:
           TYPE: ${{ matrix.type }}
       - working-directory: ${{ runner.temp }}/demo
+        env:
+          TYPE: ${{ matrix.type }}
         run: |
           mise trust --quiet
           mise install
           mise run setup
           git add --all
           mise run lint
-          mise run test
-          uv build
+          if [[ $TYPE != base ]]; then
+            mise run test
+            uv build
+          fi
   report:
     # Waits for every other job, so their results go into one comment, and
     # still reports when they fail.

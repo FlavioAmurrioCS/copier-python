@@ -1,7 +1,9 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/copier-org/copier/master/copier.schema.json
 ---
 _min_copier_version: "9.4"
-_subdirectory: template
+# base/ is for repositories that aren't Python packages. It links to the files
+# that are the same in template/, and Copier copies what a link points to.
+_subdirectory: "{{ 'base' if project_type == 'base' else 'template' }}"
 _answers_file: .copier-answers.yml
 
 # Copier's defaults, which this list replaces, then the first changelog
@@ -14,6 +16,13 @@ _exclude:
   - .git
   - .DS_Store
   - "{% if _copier_operation == 'update' %}.changes/unreleased/Added-initial.yaml*{% endif %}"
+  # A base repository without releases.
+  - "{% if project_type == 'base' and not releases %}.changes{% endif %}"
+  - "{% if project_type == 'base' and not releases %}.changie.yaml{% endif %}"
+  - "{% if project_type == 'base' and not releases %}CHANGELOG.md*{% endif %}"
+  - "{% if project_type == 'base' and not releases %}.config/mise/conf.d{% endif %}"
+  - "{% if project_type == 'base' and not releases %}.github/workflows/prepare-release.yaml{% endif %}"
+  - "{% if project_type == 'base' and not releases %}.github/workflows/release.yaml{% endif %}"
 
 # Files the project owns after the first copy. `copier update` leaves them alone.
 _skip_if_exists:
@@ -22,10 +31,32 @@ _skip_if_exists:
   - src/**
   - tests/**
   - styles/config/vocabularies/Project/accept.txt
+  # Base repositories differ too much in these to merge updates into them.
+  - "{% if project_type == 'base' %}.changie.yaml{% endif %}"
+  - "{% if project_type == 'base' %}.config/mise/config.toml{% endif %}"
+  - "{% if project_type == 'base' %}.github/renovate.json{% endif %}"
+  - "{% if project_type == 'base' %}.github/workflows/main.yaml{% endif %}"
+  - "{% if project_type == 'base' %}.github/workflows/prepare-release.yaml{% endif %}"
+  - "{% if project_type == 'base' %}.github/workflows/release.yaml{% endif %}"
+  - "{% if project_type == 'base' %}.gitignore{% endif %}"
+  - "{% if project_type == 'base' %}.pre-commit-config.yaml{% endif %}"
+  - "{% if project_type == 'base' %}.vscode/**{% endif %}"
+  - "{% if project_type == 'base' %}AGENTS.md{% endif %}"
+
+project_type:
+  type: str
+  help: >-
+    A command-line tool gets a console script and a subcommand skeleton. Base is
+    for a repository that isn't a Python package.
+  choices:
+    Command-line tool: cli
+    Library: library
+    Base, without a Python package: base
+  default: cli
 
 project_name:
   type: str
-  help: Distribution name on PyPI, such as my-tool
+  help: Name on PyPI, or of the repository, such as my-tool
   validator: >-
     {% if not (project_name | regex_search('^[a-z][a-z0-9]*(-[a-z0-9]+)*$')) %}
     Use lowercase letters, digits and single hyphens, starting with a letter.
@@ -34,6 +65,7 @@ project_name:
 module_name:
   type: str
   help: Import name
+  when: "{{ project_type != 'base' }}"
   default: "{{ project_name | replace('-', '_') }}"
   validator: >-
     {% if not (module_name | regex_search('^[a-z][a-z0-9_]*$')) %}
@@ -43,21 +75,20 @@ module_name:
 description:
   type: str
   help: One-line description for PyPI and the README
-  default: A Python package.
-
-project_type:
-  type: str
-  help: A command-line tool gets a console script and a subcommand skeleton
-  choices:
-    Command-line tool: cli
-    Library: library
-  default: cli
+  default: "{{ 'Shared tooling.' if project_type == 'base' else 'A Python package.' }}"
 
 min_python:
   type: str
+  when: "{{ project_type != 'base' }}"
   help: Oldest supported Python version. CI tests every version from it to the newest.
   choices: ["3.11", "3.12", "3.13", "3.14", "3.15"]
   default: "3.11"
+
+releases:
+  type: bool
+  help: Release with changie, a changelog and GitHub Releases
+  default: true
+  when: "{{ project_type == 'base' }}"
 
 author_name:
   type: str
@@ -102,10 +133,14 @@ _message_after_copy: |
     mise trust
     mise install
     mise lock
+  {%- if project_type != 'base' %}
     uv lock
+  {%- endif %}
     mise run setup
     mise run lint
+  {%- if project_type != 'base' %}
     mise run test
+  {%- endif %}
 
   Then create the GitHub repository and turn on the settings in the
   template README ("After creating a project").
@@ -115,5 +150,7 @@ _message_after_update: |
   then refresh the lock files in case tool versions changed:
 
     mise lock
+  {%- if project_type != 'base' %}
     uv lock
+  {%- endif %}
     mise run lint

@@ -39,7 +39,7 @@ run = "pre-commit run --all-files"
 description = "Render the template into a temporary folder"
 usage = '''
 arg "<dest>" help="Folder to create"
-arg "[type]" default="cli" help="cli or library"
+arg "[type]" default="cli" help="cli, library or base"
 '''
 # Then the first-copy steps from _message_after_copy.
 run = '''
@@ -51,5 +51,5 @@ git init --quiet --initial-branch=main
 mise trust --quiet
 mise install
 mise lock
-uv lock --quiet
+if [ "${usage_type}" != base ]; then uv lock --quiet; fi
 '''

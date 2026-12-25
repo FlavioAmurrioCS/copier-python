@@ -42,12 +42,13 @@ jobs:
           persist-credentials: false
           # The branch itself, not the merge with main that pull_request checks out.
           ref: ${{ github.event.pull_request.head.sha }}
-      # Only uv and the project's Python: the other tools may be missing from the stale
+{% endraw %}{% if project_type == 'base' %}      # Only uv: the other tools may be missing from the stale lockfile.
+{% else %}      # Only uv and the project's Python: the other tools may be missing from the stale
       # lockfile. uv locks pypi: tools with that Python, and UV_PYTHON_PREFERENCE=only-system
       # keeps uv from downloading one.
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+{% endif %}{% raw %}      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
-          {% endraw %}install_args: uv python@{{ min_python }}{% raw %}
+          {% endraw %}install_args: uv{% if project_type != 'base' %} python@{{ min_python }}{% endif %}{% raw %}
           cache: false
       - id: lock
         name: Run mise lock

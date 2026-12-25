@@ -2,6 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>FlavioAmurrioCS/renovate-config"],
   "enabledManagers": ["github-actions", "mise", "pre-commit"],
+  "ignorePaths": ["base/.github/workflows/mise-lock.yaml.jinja"],
   "github-actions": {
     "managerFilePatterns": ["/(^|/)\\.github/workflows/.+\\.ya?ml\\.jinja$/"]
   },
