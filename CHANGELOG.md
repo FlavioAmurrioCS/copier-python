@@ -1,5 +1,11 @@
 # copier-python Change Log
 
+## v0.4.0 - 2026-12-25
+
+### Added
+
+- A `mise-lock` workflow reruns `mise lock` on Renovate PRs that change the mise config and pushes the updated lock files. Renovate's hosted app can't lock `pypi:` tools, since its environment lacks uv. Approve the pushed commit's checks with **Approve workflows to run**.
+
 ## v0.3.0 - 2026-12-24
 
 ### Changed
