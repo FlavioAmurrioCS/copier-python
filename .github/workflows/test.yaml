@@ -27,6 +27,20 @@ jobs:
           persist-credentials: false
           fetch-depth: 0 # changelog-check compares with origin/main
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      # Renovate updates both in one PR, but can split them when it skips the
+      # release-age wait.
+      - name: The system-hooks rev matches its mise version
+        run: |
+          for dir in . template; do
+            rev=$(grep -A1 'FlavioAmurrioCS/system-hooks$' "$dir/.pre-commit-config.yaml" |
+              sed -nE 's/^ *rev: v([0-9.]+).*/\1/p')
+            tool=$(sed -nE 's/^"pypi:system-hooks" = "([0-9.]+)"$/\1/p' "$dir/.config/mise/config.toml")
+            echo "$dir: rev $rev, mise $tool"
+            if [[ -z $rev || $rev != "$tool" ]]; then
+              echo "::error::$dir has system-hooks rev '$rev' and mise version '$tool'"
+              exit 1
+            fi
+          done
       - run: vale sync
       - uses: FlavioAmurrioCS/actions/pre-commit@172a404903b1873ce1f224d020b2ab22b4f82692 # v1.5.0
       - if: ${{ !cancelled() }}
