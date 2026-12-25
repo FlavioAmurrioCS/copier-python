@@ -32,10 +32,10 @@ url_api = "https://api.github.com/repos/miniscruff/changie/releases/assets/83982
 provenance = "cosign"
 
 [[tools."pypi:copier"]]
-version = "9.19.1"
+version = "9.19.2"
 backend = "pypi:copier"
-specifiers = ["9.19.1"]
-uv = { path = "locks/pypi-copier/9.19.1", digest = "sha256:e63aff75e33d5cace72caf0714d6afe791de76125e9c52452025bbbc7bd5bf95" }
+specifiers = ["9.19.2"]
+uv = { path = "locks/pypi-copier/9.19.2", digest = "sha256:33195afb8125b38cad1d233cc0589ff867894671d204edc2b9e56cb95de698e8" }
 
 [[tools.uv]]
 version = "0.14.0"
