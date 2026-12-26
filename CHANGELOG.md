@@ -1,5 +1,11 @@
 # copier-python Change Log
 
+## v0.7.0 - 2026-12-26
+
+### Changed
+
+- The workflows use two actions from FlavioAmurrioCS/actions v1.7.0 in place of scripts: `python-dist-check` checks each built distribution, and `push-to-pr` pushes the lock files in `mise-lock.yaml`.
+
 ## v0.6.0 - 2026-12-25
 
 ### Added
