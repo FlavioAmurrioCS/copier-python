@@ -97,7 +97,8 @@ and the vale vocabulary alone after the first copy.
 
 For a project that copied this setup by hand, render the template over it on a
 new branch. Pass every answer, and set `copyright_year` to the year in its
-`LICENSE`:
+`LICENSE`. If the import name isn't the project name with `_` for `-`, add
+`-d module_name=`:
 
 ```sh
 git switch -c copier-template

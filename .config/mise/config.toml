@@ -41,10 +41,14 @@ usage = '''
 arg "<dest>" help="Folder to create"
 arg "[type]" default="cli" help="cli, library or base"
 '''
+# The library's import name differs from its project name, to test that too.
 # Then the first-copy steps from _message_after_copy.
 run = '''
+module=demo_${usage_type}
+if [ "${usage_type}" = library ]; then module=demo; fi
 copier copy --defaults --vcs-ref=HEAD \
   -d project_name=demo-${usage_type} -d project_type=${usage_type} \
+  -d "module_name=${module}" \
   . "${usage_dest}"
 cd "${usage_dest}"
 git init --quiet --initial-branch=main
