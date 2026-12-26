@@ -1,6 +1,0 @@
----
-kind: Fixed
-body: >-
-  `pytest tests/script_test.py` runs only that file. Before, `--cov` took the
-  file name as its value, so every test ran.
-time: 2026-12-26T08:30:00.000000Z
