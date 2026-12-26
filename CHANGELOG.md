@@ -1,5 +1,11 @@
 # copier-python Change Log
 
+## v0.8.0 - 2026-12-26
+
+### Added
+
+- The PR comment says when checks are running, on a new PR and after each push, and when they were cancelled. `base` projects own their `main.yaml`, so copy the `pending` and `cancelled` jobs into it by hand.
+
 ## v0.7.0 - 2026-12-26
 
 ### Changed

@@ -1,7 +1,0 @@
----
-kind: Added
-body: >-
-  The PR comment says when checks are running, on a new PR and after each push,
-  and when they were cancelled. `base` projects own their `main.yaml`, so copy
-  the `pending` and `cancelled` jobs into it by hand.
-time: 2026-12-26T02:25:00.000000Z
