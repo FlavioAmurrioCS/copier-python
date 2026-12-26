@@ -1,5 +1,11 @@
 # copier-python Change Log
 
+## v0.8.1 - 2026-12-26
+
+### Fixed
+
+- Packages include the `LICENSE` file. `uv_build` left it out because `pyproject.toml` didn't set `license-files`.
+
 ## v0.8.0 - 2026-12-26
 
 ### Added
