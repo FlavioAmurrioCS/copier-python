@@ -1,5 +1,0 @@
----
-kind: Fixed
-body: >-
-  Packages include the `LICENSE` file. `uv_build` left it out because `pyproject.toml` didn't set `license-files`.
-time: 2026-12-26T04:30:00.000000Z
