@@ -42,7 +42,7 @@ jobs:
             fi
           done
       - run: vale sync
-      - uses: FlavioAmurrioCS/actions/pre-commit@172a404903b1873ce1f224d020b2ab22b4f82692 # v1.5.0
+      - uses: FlavioAmurrioCS/actions/pre-commit@3bd2b5a6515be9b936a3a45a732f4f84434c814e # v1.7.0
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -97,7 +97,7 @@ jobs:
           pattern: pr-report-*
           path: ${{ runner.temp }}/pr-report
       - if: ${{ !cancelled() }}
-        uses: FlavioAmurrioCS/actions/sticky-comment@172a404903b1873ce1f224d020b2ab22b4f82692 # v1.5.0
+        uses: FlavioAmurrioCS/actions/sticky-comment@3bd2b5a6515be9b936a3a45a732f4f84434c814e # v1.7.0
       - name: Every job passed
         if: ${{ !cancelled() }}
         env:
