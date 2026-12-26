@@ -115,12 +115,30 @@ Then:
    `0.0.0`.
 2. Delete `.changes/unreleased/Added-initial.yaml` if the project has
    releases. Updates don't add it back.
-3. Review `git diff` and restore the project's own changes. Copier keeps an
+3. If the last release's tag starts with `v`, add `.changes/vX.Y.Z.md` for
+   it. The next version counts up from there. Without the `v`, leave the file
+   out. `release.yaml` would find no `vX.Y.Z` tag, and release the new
+   code under the old version.
+4. Review `git diff` and restore the project's own changes. Copier keeps an
    existing `README.md`, `CHANGELOG.md`, `src/`, `tests/` and vale
    vocabulary.
-4. Run `mise lock`, `uv lock`, `mise run lint` and `mise run test`.
-5. Commit, then run `copier update`. It shouldn't change any files. If it
+5. For a `cli` project, make sure the command has a `--version` option. The
+   package check in CI runs it.
+6. If the project used `hatch-vcs`, delete the `_version.py` that it generated.
+   The new `.gitignore` doesn't cover it.
+7. Run `mise lock`, `uv lock`, `mise run lint` and `mise run test`.
+8. Commit, then run `copier update`. It shouldn't change any files. If it
    does, an answer doesn't match the project.
+
+Before you merge the first release PR:
+
+- **PyPI:** add `release.yaml` with the `pypi` environment as a trusted
+  publisher. Merging the release PR publishes the package.
+- **Version:** a `Removed` entry leads to a major release. Dropping a Python
+  version is one example. For a minor release, run the `prepare-release`
+  workflow with `minor`. If you left out the file in step 3, run it with the
+  full `vX.Y.Z` instead. A later push to `main` that changes
+  `.changes/unreleased/` sets the version back to automatic, so run it again.
 
 After the merge, Renovate's `copier` manager opens a PR for each template
 release.
