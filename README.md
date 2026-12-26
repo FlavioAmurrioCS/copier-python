@@ -13,7 +13,8 @@ and Renovate setup.
   `src/` fails the changelog check until it has a changie entry.
 - **CI in one required check:** lint, tests on every supported Python plus
   macOS and Windows, and a build and install check of the package. A `report`
-  job posts one PR comment and fails when any job fails.
+  job posts one PR comment and fails when any job fails. The comment also says
+  when a run is in progress.
 - **Releases from changelog entries:** changie entries open a release PR.
   Merging it tags the release and publishes to PyPI with trusted publishing.
   The distributions get sigstore signatures. Each issue the release closes
