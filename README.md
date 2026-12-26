@@ -25,7 +25,7 @@ and Renovate setup.
 ## Create a project
 
 ```sh
-copier copy gh:FlavioAmurrioCS/copier-python my-project
+copier copy https://github.com/FlavioAmurrioCS/copier-python.git my-project
 cd my-project
 git init --initial-branch=main
 mise trust
@@ -36,6 +36,10 @@ mise run setup
 mise run lint
 mise run test
 ```
+
+Use the full URL, not `gh:FlavioAmurrioCS/copier-python`. Copier saves it in
+`.copier-answers.yml`, and Renovate can't look up new template versions from the
+short form.
 
 The template doesn't run tasks, so Copier doesn't need `--trust`. The lock files
 come from `mise lock` and `uv lock` instead.
@@ -102,7 +106,7 @@ copier copy --defaults --overwrite \
   -d project_type=cli -d min_python=3.11 \
   -d "author_name=Your Name" -d author_email=you@example.com \
   -d github_owner=FlavioAmurrioCS -d copyright_year=2026 \
-  gh:FlavioAmurrioCS/copier-python .
+  https://github.com/FlavioAmurrioCS/copier-python.git .
 ```
 
 Then:
