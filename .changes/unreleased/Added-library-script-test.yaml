@@ -1,6 +1,0 @@
----
-kind: Added
-body: >-
-  Libraries get `tests/script_test.py` too, which runs `--help` for each
-  command in `[project.scripts]`. It's skipped in a project without commands.
-time: 2026-12-26T08:00:00.000000Z

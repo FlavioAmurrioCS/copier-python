@@ -1,5 +1,15 @@
 # copier-python Change Log
 
+## v0.9.0 - 2026-12-26
+
+### Added
+
+- Libraries get `tests/script_test.py` too, which runs `--help` for each command in `[project.scripts]`. It's skipped in a project without commands.
+
+### Fixed
+
+- Projects build when their import name differs from the project name. `pyproject.toml` now sets `module-name` for `uv_build` in that case.
+
 ## v0.8.1 - 2026-12-26
 
 ### Fixed

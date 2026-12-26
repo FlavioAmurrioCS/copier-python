@@ -1,6 +1,0 @@
----
-kind: Fixed
-body: >-
-  Projects build when their import name differs from the project name.
-  `pyproject.toml` now sets `module-name` for `uv_build` in that case.
-time: 2026-12-26T08:00:00.000000Z
