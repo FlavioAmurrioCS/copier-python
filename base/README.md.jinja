@@ -21,9 +21,13 @@ sets the next version. Removed is a major bump. Added, Changed and Deprecated
 are minor. Fixed and Security are patch.
 
 When entries reach `main`, `prepare-release.yaml` opens or updates a
-`chore(release): vX.Y.Z` PR. GitHub holds the checks on a PR that a workflow
-opens, so select **Approve workflows to run** on it. Merging it makes
-`release.yaml` tag the merge commit and create the GitHub Release.
+`chore(release): vX.Y.Z` PR. Merging it makes `release.yaml` tag the merge
+commit and create the GitHub Release.
+
+GitHub holds the checks on the release PR until someone selects **Approve
+workflows to run**. To skip that step, set up a
+[GitHub App](https://github.com/FlavioAmurrioCS/actions#use-your-own-github-app)
+in the `release-pr` environment.
 {%- endif %}
 
 ## License

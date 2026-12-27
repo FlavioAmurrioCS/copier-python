@@ -188,8 +188,12 @@ The entry kinds set the next version, from a project's point of view:
 - **Fixed and Security** are patch.
 
 When entries reach `main`, `prepare-release.yaml` opens or updates a
-`chore(release): vX.Y.Z` PR that updates the changelog. GitHub holds the
-checks on a PR that a workflow opens, so select **Approve workflows to run** on
-the release PR. Merging it makes `release.yaml` tag the merge commit and create
-the GitHub Release. To pick the version, run
-`gh workflow run prepare-release.yaml -f version=minor`.
+`chore(release): vX.Y.Z` PR that updates the changelog. Merging it makes
+`release.yaml` tag the merge commit and create the GitHub Release. To pick the
+version, run `gh workflow run prepare-release.yaml -f version=minor`.
+
+GitHub holds the checks on the release PR until someone selects **Approve
+workflows to run**. To skip that step, here or in a project, set up a
+[GitHub App](https://github.com/FlavioAmurrioCS/actions#use-your-own-github-app)
+in the `release-pr` environment. Base projects own their `prepare-release.yaml`.
+Add the `environment`, `app` step and `token` by hand in an older one.
