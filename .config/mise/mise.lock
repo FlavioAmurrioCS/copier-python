@@ -102,10 +102,10 @@ specifiers = ["4.7.0"]
 uv = { path = "locks/pypi-pre-commit/4.7.0", digest = "sha256:c59844ebed5737bd7c27569438fa6a45e9d461ebd56e910da3b48a5cdacbdf22" }
 
 [[tools."pypi:system-hooks"]]
-version = "2026.12.24"
+version = "2026.12.25"
 backend = "pypi:system-hooks"
-specifiers = ["2026.12.24"]
-uv = { path = "locks/pypi-system-hooks/2026.12.24", digest = "sha256:87e53711cdba42056a2f4f510feb3ce676751f2b4223e50b4407b89d7aaf9a64" }
+specifiers = ["2026.12.25"]
+uv = { path = "locks/pypi-system-hooks/2026.12.25", digest = "sha256:2984576a7dba2aaaa069f8d0d3fda1abbd4f35ea9330567fc4be1146e9d9348b" }
 
 [[tools.rumdl]]
 version = "v0.4.3"
