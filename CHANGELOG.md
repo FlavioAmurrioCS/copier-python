@@ -1,5 +1,11 @@
 # copier-python Change Log
 
+## v0.10.0 - 2026-12-27
+
+### Added
+
+- Release PRs can use a GitHub App, so their checks start without **Approve workflows to run**. [Set up the App](https://github.com/FlavioAmurrioCS/actions#use-your-own-github-app) in the `release-pr` environment. Without one, nothing changes. Base projects own `prepare-release.yaml` and need this change by hand.
+
 ## v0.9.1 - 2026-12-26
 
 ### Fixed
