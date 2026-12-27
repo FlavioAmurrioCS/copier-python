@@ -65,8 +65,8 @@ jobs:
         uses: FlavioAmurrioCS/actions/sticky-pr@f96f3b3ce93c52ba4188d44a6c509c0de0f65e68 # v1.8.0
         with:
           token: ${{ steps.app.outputs.token || github.token }}
-          branch: chore/release
-          title: "chore(release): ${{ steps.changie.outputs.version }}"
+          branch: test/release-pr
+          title: "TEST, do not merge: ${{ steps.changie.outputs.version }}"
           add-paths: |
             .changes
             CHANGELOG.md
