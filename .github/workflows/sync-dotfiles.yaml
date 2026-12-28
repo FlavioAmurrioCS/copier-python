@@ -50,7 +50,7 @@ jobs:
           cat > ".changes/unreleased/Changed-dotfiles-${SHA:0:7}.yaml" <<END
           ---
           kind: Changed
-          body: 'Update the shared configs from .dotfiles: $names.'
+          body: "Update the shared configs from .dotfiles: $names."
           time: $(date -u +%Y-%m-%dT%H:%M:%SZ)
           END
       # A wrong or missing key fails the job, instead of falling back to github.token.
