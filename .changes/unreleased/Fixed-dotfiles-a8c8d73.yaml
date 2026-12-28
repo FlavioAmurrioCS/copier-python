@@ -1,0 +1,4 @@
+---
+kind: Fixed
+body: "`ryl` skips `.changes/`, so a new entry from `changie new` passes lint."
+time: 2026-12-28T08:00:28Z
