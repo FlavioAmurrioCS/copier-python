@@ -173,6 +173,14 @@ the Python ones.
 `template/`, it's a symbolic link, so change it in one place. Renovate skips the
 linked workflow through `ignorePaths`.
 
+### Configs shared with .dotfiles
+
+Change `template/.config/ryl.toml` and `template/.config/tombi.toml` in
+[.dotfiles](https://github.com/FlavioAmurrioCS/.dotfiles), not here.
+`sync-dotfiles.yaml` copies them every Monday and opens a PR with a changelog
+entry. A direct change here is undone by the next sync. To sync right away, run
+`gh workflow run sync-dotfiles.yaml`.
+
 ## Releases
 
 `copier update` and Renovate read the template's tags, and `CHANGELOG.md` tells
