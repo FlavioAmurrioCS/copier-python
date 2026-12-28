@@ -1,5 +1,15 @@
 # copier-python Change Log
 
+## v0.11.0 - 2026-12-28
+
+### Added
+
+- `AGENTS.md` tells agents that work for outside contributors to disclose AI use, and links to the contributing guide. Base projects own that file, so add the lines by hand in an older one.
+
+### Changed
+
+- Update the shared configs from .dotfiles: .config/ryl.toml.
+
 ## v0.10.0 - 2026-12-27
 
 ### Added

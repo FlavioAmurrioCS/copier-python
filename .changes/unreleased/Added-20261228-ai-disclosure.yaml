@@ -1,6 +1,0 @@
----
-kind: Added
-body: >-
-  `AGENTS.md` tells agents that work for outside contributors to disclose AI use, and links to the contributing
-  guide. Base projects own that file, so add the lines by hand in an older one.
-time: 2026-12-28T09:00:00Z
