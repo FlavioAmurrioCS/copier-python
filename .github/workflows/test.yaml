@@ -57,6 +57,10 @@ jobs:
           done
       - run: vale sync
       - uses: FlavioAmurrioCS/actions/pre-commit@f96f3b3ce93c52ba4188d44a6c509c0de0f65e68 # v1.8.0
+        env:
+          # Renovate can't add a changelog entry. Its updates to the template go out
+          # with the next release.
+          SKIP: ${{ github.event.pull_request.user.login == 'renovate[bot]' && 'changelog-check' || '' }}
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

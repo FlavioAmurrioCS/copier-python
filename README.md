@@ -178,7 +178,9 @@ linked workflow through `ignorePaths`.
 `copier update` and Renovate read the template's tags, and `CHANGELOG.md` tells
 projects what changed. Add a changie entry with `changie new` for each change
 under `template/` or `base/`, or to `copier.yml`. Changes to this repo's own
-tooling don't need one.
+tooling don't need one. Neither do Renovate's PRs. The next release includes
+their updates. To release one sooner, such as new vale styles, add an entry to
+its PR.
 
 The entry kinds set the next version, from a project's point of view:
 
