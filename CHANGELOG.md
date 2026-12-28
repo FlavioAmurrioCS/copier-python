@@ -1,5 +1,11 @@
 # copier-python Change Log
 
+## v0.11.1 - 2026-12-28
+
+### Fixed
+
+- `ryl` skips `.changes/`, so a new entry from `changie new` passes lint.
+
 ## v0.11.0 - 2026-12-28
 
 ### Added
