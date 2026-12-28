@@ -1,10 +1,29 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>FlavioAmurrioCS/renovate-config"],
-  "enabledManagers": ["github-actions", "mise", "pre-commit"],
+  "enabledManagers": ["custom.regex", "github-actions", "mise", "pre-commit"],
   "ignorePaths": ["base/.github/workflows/mise-lock.yaml.jinja"],
   "github-actions": {
     "managerFilePatterns": ["/(^|/)\\.github/workflows/.+\\.ya?ml\\.jinja$/"]
   },
-  "gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"]
+  "gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The style packages in vale.ini. base/ links to the file in template/",
+      "managerFilePatterns": ["/^(template/)?\\.config/vale\\.ini$/"],
+      "matchStrings": [
+        "https://github\\.com/(?<depName>[^/\\s]+/[^/\\s]+)/releases/download/(?<currentValue>[^/\\s]+)/[^/\\s,]+\\.zip"
+      ],
+      "datasourceTemplate": "github-releases"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "New vale styles can add rules that existing docs fail, so review them first",
+      "matchManagers": ["custom.regex"],
+      "matchFileNames": ["**/vale.ini"],
+      "automerge": false
+    }
+  ]
 }
