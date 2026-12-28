@@ -39,7 +39,7 @@ jobs:
             .config/ryl/ryl.toml => template/.config/ryl.toml
             .config/tombi/config.toml => template/.config/tombi.toml
       # Projects get the change with a template release, which needs an entry.
-      - name: Add a changelog entry
+      - name: Record the synced files in the changelog
         if: ${{ steps.sync.outputs.changed == 'true' }}
         env:
           FILES: ${{ steps.sync.outputs.files }}
