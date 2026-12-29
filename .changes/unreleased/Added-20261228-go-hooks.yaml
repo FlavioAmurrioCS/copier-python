@@ -1,5 +1,0 @@
----
-kind: Added
-body: >-
-  Base projects list the `golangci-lint` hooks for Go, commented out. They need `system-hooks` v2026.12.29.
-time: 2026-12-28T23:40:00-05:00

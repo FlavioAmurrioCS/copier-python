@@ -1,5 +1,11 @@
 # copier-python Change Log
 
+## v0.12.0 - 2026-12-29
+
+### Added
+
+- Base projects list the `golangci-lint` hooks for Go, commented out. They need `system-hooks` v2026.12.29.
+
 ## v0.11.1 - 2026-12-28
 
 ### Fixed
