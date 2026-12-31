@@ -40,7 +40,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0 # changelog-check compares with origin/main
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
       # Renovate updates both in one PR, but can split them when it skips the
       # release-age wait.
       - name: The system-hooks rev matches its mise version
@@ -80,7 +80,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0 # copier reads the template's tags
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
       # Outside the checkout, so mise doesn't merge this repo's config into
       # the generated project's.
       - run: mise run render "$RUNNER_TEMP/demo" "$TYPE"
