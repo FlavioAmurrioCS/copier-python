@@ -1,5 +1,8 @@
 # copier-python
 
+[![Tests](https://github.com/FlavioAmurrioCS/copier-python/actions/workflows/test.yaml/badge.svg?branch=main)](https://github.com/FlavioAmurrioCS/copier-python/actions/workflows/test.yaml?query=branch%3Amain)
+[![GitHub Release](https://img.shields.io/github/v/release/FlavioAmurrioCS/copier-python)](https://github.com/FlavioAmurrioCS/copier-python/releases)
+
 A [Copier](https://copier.readthedocs.io/) template for Python packages, taken
 from [yurt](https://github.com/FlavioAmurrioCS/yurt). A Python project gets
 everything below. The `base` type gives other repositories the same tools, lint
