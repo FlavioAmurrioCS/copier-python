@@ -1,5 +1,11 @@
 # copier-python Change Log
 
+## v0.13.0 - 2026-12-31
+
+### Added
+
+- The README of a new project has a badge with the test status on `main`.
+
 ## v0.12.0 - 2026-12-29
 
 ### Added
