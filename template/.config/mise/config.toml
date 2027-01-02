@@ -11,7 +11,7 @@ python.uv_venv_auto = "create|source"
 UV_PYTHON_PREFERENCE = "only-system"
 
 [tools]
-"github:jdx/arbitre" = "3.1.0"
+"github:jdx/arbitre" = "3.2.0"
 "github:owenlamont/ryl" = "0.31.0"
 changie = "1.27.0"
 "pypi:system-hooks" = "2026.12.29"
